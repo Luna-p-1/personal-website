@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<!-- 声明文档类型为HTML5 -->
+<html lang="zh-CN">
+<head>
+    <!-- 字符编码设置为UTF-8，支持中文 -->
+    <meta charset="UTF-8">
+    <!-- 响应式布局设置，确保在不同设备上显示正常 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题 -->
+    <title>温竞的个人主页</title>
+<style>
+    /* 全局样式重置 */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box; /* 盒模型设置为border-box，便于布局计算 */
+    }
+    
+    /* 页面主体样式 */
+    body {
+        background-color: #f5f5f5; /* 浅灰色背景 */
+        font-family: "微软雅黑", "PingFang SC", sans-serif; /* 中文字体 */
+        line-height: 1.6; /* 行高设置 */
+        color: #333; /* 文本颜色 */
+        padding: 0; /* 清除默认内边距 */
+    }
+    
+    /* 容器样式 */
+    .container {
+        max-width: 1000px; /* 最大宽度 */
+        margin: 0 auto; /* 水平居中 */
+        background-color: white; /* 白色背景 */
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* 阴影效果 */
+        border-radius: 10px; /* 圆角边框 */
+        overflow: hidden; /* 隐藏溢出内容 */
+    }
+    
+    /* 头部样式 */
+    header {
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%); /* 渐变背景 */
+        color: white; /* 白色文本 */
+        padding: 60px 40px; /* 内边距 */
+        text-align: center; /* 文本居中 */
+        position: relative; /* 相对定位，为伪元素做准备 */
+    }
+    
+    /* 头部下方波浪效果 */
+    header::after {
+        content: ''; /* 空内容 */
+        position: absolute; /* 绝对定位 */
+        bottom: 0; /* 底部对齐 */
+        left: 0; /* 左侧对齐 */
+        width: 100%; /* 宽度100% */
+        height: 10px; /* 高度10px */
+        /* 使用SVG实现波浪效果 */
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,165.3C384,171,480,149,576,133.3C672,117,768,107,864,117.3C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-size: cover; /* 背景图片覆盖 */
+    }
+    
+    /* 主标题样式 */
+    h1 {
+        font-size: 2.5em; /* 字体大小 */
+        margin-bottom: 10px; /* 底部外边距 */
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* 文本阴影 */
+    }
+    
+    /* 副标题样式 */
+    .subtitle {
+        font-size: 1.2em; /* 字体大小 */
+        opacity: 0.9; /* 透明度 */
+    }
+    
+    /* 内容区域样式 */
+    .content {
+        padding: 40px; /* 内边距 */
+    }
+    
+    /* 章节样式 */
+    section {
+        margin-bottom: 50px; /* 底部外边距 */
+        position: relative; /* 相对定位 */
+    }
+    
+    /* 章节标题样式 */
+    h2 {
+        color: #ff6b81; /* 标题颜色 */
+        font-size: 1.8em; /* 字体大小 */
+        margin-bottom: 25px; /* 底部外边距 */
+        padding-bottom: 10px; /* 底部内边距 */
+        border-bottom: 3px solid #ffd7df; /* 底部边框 */
+        position: relative; /* 相对定位，为伪元素做准备 */
+    }
+    
+    /* 章节标题下方装饰线 */
+    h2::after {
+        content: ''; /* 空内容 */
+        position: absolute; /* 绝对定位 */
+        bottom: -3px; /* 底部对齐 */
+        left: 0; /* 左侧对齐 */
+        width: 80px; /* 宽度80px */
+        height: 3px; /* 高度3px */
+        background-color: #ff6b81; /* 背景颜色 */
+    }
+    
+    /* 关于我区域样式 */
+    .about {
+        display: flex; /* 弹性布局 */
+        align-items: center; /* 垂直居中 */
+        flex-wrap: wrap; /* 换行 */
+        gap: 30px; /* 元素间距 */
+    }
+    
+    /* 头像容器样式 */
+    .avatar-container {
+        flex: 0 0 200px; /* 固定宽度200px */
+        text-align: center; /* 文本居中 */
+    }
+    
+    /* 头像样式 */
+    .avatar {
+        width: 180px; /* 宽度 */
+        height: 230px; /* 高度 */
+        border: 5px solid #fff; /* 白色边框 */
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* 阴影效果 */
+        transition: transform 0.3s ease; /* 过渡效果 */
+    }
+    
+    /* 头像悬停效果 */
+    .avatar:hover {
+        transform: scale(1.05); /* 缩放效果 */
+    }
+    
+    /* 关于我文本区域 */
+    .about-text {
+        flex: 1; /* 弹性增长 */
+        min-width: 300px; /* 最小宽度 */
+    }
+    
+    /* 关于我文本样式 */
+    .about-text p {
+        font-size: 1.1em; /* 字体大小 */
+        line-height: 1.8; /* 行高 */
+        color: #555; /* 文本颜色 */
+    }
+    
+    /* 技能区域样式 */
+    .skills {
+        display: grid; /* 网格布局 */
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 自动适应列数，最小宽度300px */
+        gap: 25px; /* 网格间距 */
+    }
+    
+    /* 技能卡片样式 */
+    .skill-card {
+        background-color: #f9f9f9; /* 背景颜色 */
+        padding: 25px; /* 内边距 */
+        border-radius: 10px; /* 圆角边框 */
+        border-left: 4px solid #ff6b81; /* 左侧边框 */
+        transition: all 0.3s ease; /* 过渡效果 */
+    }
+    
+    /* 技能卡片悬停效果 */
+    .skill-card:hover {
+        transform: translateY(-5px); /* 向上移动 */
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); /* 阴影效果 */
+    }
+    
+    /* 技能卡片标题样式 */
+    .skill-card h3 {
+        color: #ff6b81; /* 标题颜色 */
+        margin-bottom: 15px; /* 底部外边距 */
+        font-size: 1.3em; /* 字体大小 */
+    }
+    
+    /* 技能卡片列表样式 */
+    .skill-card ul {
+        list-style: none; /* 无列表样式 */
+    }
+    
+    /* 技能卡片列表项样式 */
+    .skill-card li {
+        padding: 8px 0; /* 上下内边距 */
+        padding-left: 20px; /* 左侧内边距 */
+        position: relative; /* 相对定位，为伪元素做准备 */
+    }
+    
+    /* 技能卡片列表项装饰 */
+    .skill-card li::before {
+        content: '•'; /* 点号 */
+        color: #ff6b81; /* 颜色 */
+        font-weight: bold; /* 粗体 */
+        position: absolute; /* 绝对定位 */
+        left: 0; /* 左侧对齐 */
+    }
+    
+    /* 链接区域样式 */
+    .links {
+        display: flex; /* 弹性布局 */
+        flex-wrap: wrap; /* 换行 */
+        gap: 20px; /* 元素间距 */
+        margin-top: 20px; /* 顶部外边距 */
+    }
+    
+    /* 链接按钮样式 */
+    .link-btn {
+        display: inline-block; /* 行内块元素 */
+        padding: 12px 25px; /* 内边距 */
+        background-color: #ff6b81; /* 背景颜色 */
+        color: white; /* 文本颜色 */
+        text-decoration: none; /* 无下划线 */
+        border-radius: 50px; /* 圆角边框 */
+        font-weight: 600; /* 字体粗细 */
+        transition: all 0.3s ease; /* 过渡效果 */
+        box-shadow: 0 4px 10px rgba(255, 107, 129, 0.3); /* 阴影效果 */
+    }
+    
+    /* 链接按钮悬停效果 */
+    .link-btn:hover {
+        background-color: #ff4757; /* 背景颜色变化 */
+        transform: translateY(-3px); /* 向上移动 */
+        box-shadow: 0 6px 15px rgba(255, 107, 129, 0.4); /* 阴影效果变化 */
+    }
+    
+    /* 联系信息区域样式 */
+    .contact-info {
+        display: flex; /* 弹性布局 */
+        flex-wrap: wrap; /* 换行 */
+        gap: 30px; /* 元素间距 */
+    }
+    
+    /* 联系信息项样式 */
+    .contact-item {
+        flex: 1; /* 弹性增长 */
+        min-width: 250px; /* 最小宽度 */
+        background-color: #f9f9f9; /* 背景颜色 */
+        padding: 25px; /* 内边距 */
+        border-radius: 10px; /* 圆角边框 */
+        text-align: center; /* 文本居中 */
+        transition: all 0.3s ease; /* 过渡效果 */
+    }
+    
+    /* 联系信息项悬停效果 */
+    .contact-item:hover {
+        transform: translateY(-5px); /* 向上移动 */
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); /* 阴影效果 */
+    }
+    
+    /* 联系信息项标题样式 */
+    .contact-item h3 {
+        color: #ff6b81; /* 标题颜色 */
+        margin-bottom: 15px; /* 底部外边距 */
+        font-size: 1.2em; /* 字体大小 */
+    }
+    
+    /* 表单容器样式 */
+    .form-container {
+        background-color: #f9f9f9; /* 背景颜色 */
+        padding: 30px; /* 内边距 */
+        border-radius: 10px; /* 圆角边框 */
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05); /* 阴影效果 */
+    }
+    
+    /* 表单样式 */
+    form {
+        display: flex; /* 弹性布局 */
+        flex-direction: column; /* 垂直方向 */
+        gap: 20px; /* 元素间距 */
+    }
+    
+    /* 表单组样式 */
+    .form-group {
+        display: flex; /* 弹性布局 */
+        flex-direction: column; /* 垂直方向 */
+        gap: 8px; /* 元素间距 */
+    }
+    
+    /* 表单标签样式 */
+    label {
+        font-weight: 600; /* 字体粗细 */
+        color: #555; /* 文本颜色 */
+    }
+    
+    /* 表单输入框和文本域样式 */
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        padding: 12px; /* 内边距 */
+        border: 2px solid #ddd; /* 边框 */
+        border-radius: 6px; /* 圆角边框 */
+        font-size: 1em; /* 字体大小 */
+        transition: all 0.3s ease; /* 过渡效果 */
+    }
+    
+    /* 表单输入框和文本域焦点效果 */
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+        outline: none; /* 无轮廓 */
+        border-color: #ff6b81; /* 边框颜色变化 */
+        box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.1); /* 阴影效果 */
+    }
+    
+    /* 文本域样式 */
+    textarea {
+        resize: vertical; /* 垂直方向可调整大小 */
+        min-height: 150px; /* 最小高度 */
+    }
+    
+    /* 提交按钮样式 */
+    .submit-btn {
+        align-self: flex-start; /* 左对齐 */
+        padding: 12px 30px; /* 内边距 */
+        background-color: #ff6b81; /* 背景颜色 */
+        color: white; /* 文本颜色 */
+        border: none; /* 无边框 */
+        border-radius: 50px; /* 圆角边框 */
+        font-size: 1em; /* 字体大小 */
+        font-weight: 600; /* 字体粗细 */
+        cursor: pointer; /* 光标样式 */
+        transition: all 0.3s ease; /* 过渡效果 */
+        box-shadow: 0 4px 10px rgba(255, 107, 129, 0.3); /* 阴影效果 */
+    }
+    
+    /* 提交按钮悬停效果 */
+    .submit-btn:hover {
+        background-color: #ff4757; /* 背景颜色变化 */
+        transform: translateY(-3px); /* 向上移动 */
+        box-shadow: 0 6px 15px rgba(255, 107, 129, 0.4); /* 阴影效果变化 */
+    }
+    
+    /* 页脚样式 */
+    footer {
+        background-color: #333; /* 背景颜色 */
+        color: white; /* 文本颜色 */
+        text-align: center; /* 文本居中 */
+        padding: 30px; /* 内边距 */
+        margin-top: 50px; /* 顶部外边距 */
+        border-radius: 0 0 10px 10px; /* 底部圆角边框 */
+    }
+    
+    /* 页脚文本样式 */
+    footer p {
+        opacity: 0.8; /* 透明度 */
+    }
+    
+    /* 响应式设计 - 针对屏幕宽度小于等于768px的设备 */
+    @media (max-width: 768px) {
+        .container {
+            margin: 0 10px; /* 外边距 */
+            border-radius: 5px; /* 圆角边框 */
+        }
+        
+        header {
+            padding: 40px 20px; /* 内边距调整 */
+        }
+        
+        h1 {
+            font-size: 2em; /* 字体大小调整 */
+        }
+        
+        .content {
+            padding: 20px; /* 内边距调整 */
+        }
+        
+        .about {
+            flex-direction: column; /* 垂直方向布局 */
+            text-align: center; /* 文本居中 */
+        }
+        
+        .skills {
+            grid-template-columns: 1fr; /* 单列布局 */
+        }
+        
+        .contact-info {
+            flex-direction: column; /* 垂直方向布局 */
+        }
+        
+        .submit-btn {
+            align-self: stretch; /* 拉伸填满 */
+        }
+    }
+</style>
+</head>
+<body>
+    <!-- 页面容器 -->
+    <div class="container">
+        <!-- 头部区域 -->
+        <header>
+            <h1>欢迎来到wj的个人主页</h1>
+            <p class="subtitle">热爱编程的学习者 | 持续探索技术的奥秘</p>
+        </header>
+        
+        <!-- 内容区域 -->
+        <div class="content">
+            <!-- 关于我章节 -->
+            <section id="about">
+                <h2>关于我</h2>
+                <div class="about">
+                    <div class="avatar-container">
+                        <img src="wj.jpg" alt="个人头像" class="avatar">
+                    </div>
+                    <div class="about-text">
+                        <p>我叫wj，一名热爱编程的学习者，喜欢用代码解决问题，持续学习新的技术。我相信技术的力量可以改变世界，因此我不断努力提升自己的技能，探索编程的无限可能。</p>
+                        <p>我热衷于将理论知识应用到实际项目中，通过实践来加深对技术的理解。同时，我也乐于分享我的学习心得和经验，希望能与更多志同道合的人一起成长。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 我的技能章节 -->
+            <section id="skills">
+                <h2>我的技能</h2>
+                <div class="skills">
+                    <!-- Python技能卡片 -->
+                    <div class="skill-card">
+                        <h3>Python</h3>
+                        <ul>
+                            <li>爬虫开发</li>
+                            <li>Pandas数据分析</li>
+                            <li>基础算法与数据结构</li>
+                            <li>Python自动化脚本</li>
+                        </ul>
+                    </div>
+                    <!-- 前端开发技能卡片 -->
+                    <div class="skill-card">
+                        <h3>前端开发</h3>
+                        <ul>
+                            <li>HTML5/CSS3网页设计</li>
+                            <li>响应式布局</li>
+                            <li>基础JavaScript</li>
+                            <li>前端工具使用</li>
+                        </ul>
+                    </div>
+                    <!-- 其他技能卡片 -->
+                    <div class="skill-card">
+                        <h3>其他技能</h3>
+                        <ul>
+                            <li>扎实的数学知识</li>
+                            <li>问题分析与解决能力</li>
+                            <li>学习能力与适应能力</li>
+                            <li>团队协作与沟通能力</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 常浏览的网页章节 -->
+            <section id="links">
+                <h2>常浏览的网页</h2>
+                <div class="links">
+                    <a href="https://www.doubao.com/chat/?channel=baidu_sem&source=dbweb_sem_pinp_hexin_ocpc_faxx_31&ad_platform_id=baidusearch_lead&account_id=68436484&a_planid=1506205280&a_unitid=13072596514&a_keywordid=1288300621469&a_creative=135513729176&a_matchtype=2&a_dongtai=0&a_trig_flag=nm&a_crowdid=0&a_kw_enc_utf8=%E8%B1%86%E5%8C%85%E7%BD%91%E9%A1%B5&ug_semver=v2.0.0&bd_vid=10229619125532004105" class="link-btn" target="_blank">豆包</a>
+                    <a href="https://www.python.org" class="link-btn" target="_blank">Python官网</a>
+                    <a href="https://developer.mozilla.org/zh-CN/" class="link-btn" target="_blank">MDN Web Docs</a>
+                    <a href="https://github.com" class="link-btn" target="_blank">GitHub</a>
+                </div>
+            </section>
+            
+            <!-- 联系我章节 -->
+            <section id="contact">
+                <h2>联系我</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>联系方式</h3>
+                        <p>15648806130</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>姓名</h3>
+                        <p>温竞</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>邮箱</h3>
+                        <p>15648806130@163.com</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 留言章节 -->
+            <section id="massage">
+                <h2>可以给我留言呦~</h2>
+                <div class="form-container">
+                    <!-- 通过邮箱发送留言的表单 -->
+                    <form action="mailto:156***@163.com" method="post" enctype="text/plain">
+                        <div class="form-group">
+                            <label for="name">你的名字</label>
+                            <input type="text" id="name" name="name" placeholder="请输入你的名字" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">你的邮箱</label>
+                            <input type="email" id="email" name="email" placeholder="请输入你的邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">你的留言</label>
+                            <textarea id="message" name="message" placeholder="请输入你想对我说的话"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">提交留言</button>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 10px;">提交后会打开邮件客户端发送留言</p>
+                    </form>
+                </div>
+            </section>
+        </div>
+        
+        <!-- 页脚区域 -->
+        <footer>
+            <p>© 2026 wj的个人主页 | 新手学习制作</p>
+        </footer>
+    </div>
+</body>
+</html>
